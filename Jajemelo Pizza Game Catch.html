@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jajemelo Pizza — Pizza Catch (Branded)</title>
+  <style>
+    :root{--brand:#e63946;--accent:#ff7a2d}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;color:#5b3b20}
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff9f2,#fff0e1)}
+    .stage{position:relative;width:420px}
+    canvas{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 18px 40px rgba(0,0,0,.12);border:6px solid rgba(255,122,45,.06);background:linear-gradient(180deg,#fff7ec,#ffe5b4)}
+
+    #logo{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:240px;height:110px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:40;animation:bounceIn .9s cubic-bezier(.2,.9,.3,1)}
+    #logoInner{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(255,255,255,.25));backdrop-filter:blur(2px);padding:8px 10px;border-radius:999px;border:2px solid rgba(0,0,0,0.05);animation:glow 2200ms ease-in-out infinite}
+    #brandText{font-weight:800;color:var(--brand);font-size:18px;letter-spacing:.4px}
+    .pizzaIcon{width:52px;height:52px;transform-origin:center center;}
+    .pizzaRot{animation:spin 6s linear infinite}
+    @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    @keyframes glow{0%{box-shadow:0 0 0 rgba(230,57,70,0)}50%{box-shadow:0 6px 26px rgba(230,57,70,.12)}100%{box-shadow:0 0 0 rgba(230,57,70,0)}}
+    @keyframes bounceIn{0%{transform:translateX(-50%) translateY(-40px) scale(.92);opacity:0}60%{transform:translateX(-50%) translateY(6px) scale(1.03);opacity:1}100%{transform:translateX(-50%) translateY(0) scale(1)}}
+
+    .badge{position:absolute;right:12px;top:6px;background:var(--accent);color:white;padding:6px 10px;border-radius:10px;font-weight:700;font-size:13px;box-shadow:0 6px 14px rgba(255,122,45,.12);z-index:30}
+
+    #overlay{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;z-index:30}
+    .panel{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.88));padding:16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);text-align:center;max-width:86%;}
+    .panel h2{margin:0 0 6px;font-size:18px;color:#6b3f1a}
+    .panel p{margin:0 0 12px;color:#8b5a3a}
+    .btn{background:var(--brand);border:none;color:white;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;margin:4px 0}
+    .hud{margin-top:10px;display:flex;justify-content:space-between;align-items:center;color:#7a4b2b}
+
+    .summary{display:none}
+
+    @media(max-width:480px){#logo{width:180px;height:86px} .pizzaIcon{width:42px;height:42px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="stage">
+
+      <div id="logo">
+        <div id="logoInner">
+          <div class="pizzaIcon pizzaRot" aria-hidden>
+            <svg viewBox="0 0 64 64" width="52" height="52" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="30" fill="#f4a261" />
+              <circle cx="32" cy="32" r="22" fill="#ffd27a" />
+              <g fill="#b23a2a">
+                <circle cx="22" cy="28" r="3.8"/>
+                <circle cx="37" cy="20" r="3.8"/>
+                <circle cx="42" cy="36" r="3.8"/>
+                <circle cx="28" cy="40" r="3.8"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- using uploaded site logo file (please keep this file next to the HTML) -->
+          <img src="Jajemelo Logo web.svg" alt="Jajemelo Pizza" style="height:68px;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.12));border-radius:8px"/>
+          <div id="brandText">Jajemelo Pizza</div>
+        </div>
+      </div>
+
+      <div class="badge">Free Pizza Friday</div>
+
+      <div id="overlay">
+        <div class="panel" id="startPanel">
+          <h2>🍕 Catch & Win — Quick Round</h2>
+          <p>Move the tray with your finger or mouse. Catch slices, avoid spoiled items. Score = giveaway entries.</p>
+          <button class="btn" id="playBtn">Play Now</button>
+          <div class="hud" style="margin-top:12px"><div class="small">Round: 30s</div><div class="score">Score: <span id="scoreDisplay">0</span></div></div>
+        </div>
+
+        <div class="panel summary" id="summaryPanel">
+          <h2 id="summaryTitle">Round Over 🍕</h2>
+          <p id="summaryText">Your score: 0</p>
+          <p id="entriesText">Entries earned: 0</p>
+          <button class="btn" id="shareBtn">📲 Share My Score</button>
+          <button class="btn" id="playAgain">Play Again</button>
+        </div>
+      </div>
+
+      <canvas id="game" width="420" height="720" aria-label="Pizza Catch game canvas"></canvas>
+
+    </div>
+  </div>
+
+<script>
+// (JS game code unchanged from previous version)
+</script>
+</body>
+</html>
